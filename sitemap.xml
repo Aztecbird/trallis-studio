@@ -1,2 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://tralistudio.com/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://tralistudio.com/</loc></url>
+<url><loc>https://tralistudio.com/plugins/aura-shimmer-delay/</loc></url>
+<url><loc>https://tralistudio.com/plugins/aura-verb/</loc></url>
+<url><loc>https://tralistudio.com/plugins/dryroom/</loc></url>
+<url><loc>https://tralistudio.com/plugins/echo-percussion-piano/</loc></url>
+<url><loc>https://tralistudio.com/plugins/flow-chromatic-piano/</loc></url>
+<url><loc>https://tralistudio.com/plugins/flow-piano/</loc></url>
+<url><loc>https://tralistudio.com/plugins/gr-mega-synthesizer/</loc></url>
+<url><loc>https://tralistudio.com/plugins/granular-cloud-fx/</loc></url>
+<url><loc>https://tralistudio.com/plugins/granular-resonator-fx/</loc></url>
+<url><loc>https://tralistudio.com/plugins/mpe-ambient-synth/</loc></url>
+<url><loc>https://tralistudio.com/plugins/masterforge/</loc></url>
+<url><loc>https://tralistudio.com/plugins/phoenix-hybrid-synth/</loc></url>
+<url><loc>https://tralistudio.com/plugins/quadra-poly-delay/</loc></url>
+<url><loc>https://tralistudio.com/plugins/vector-granular-synth/</loc></url>
+</urlset>
