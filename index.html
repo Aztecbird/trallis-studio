@@ -16,6 +16,7 @@
 #install{margin:56px 0 32px;padding:32px 0;border-top:1px solid #cccac3}ol{padding-left:22px;max-width:800px}li{font-size:18px;line-height:1.55;padding:7px 0 7px 8px}li::marker{font-weight:bold;color:#bc400f}#install a,.bar a{text-decoration:underline;text-underline-offset:4px}.donate{background:#ffe0cc;padding:32px;border-radius:20px}.donate p{font-size:17px;margin-top:9px}.donate input{width:105px;border:1px solid #bbb;padding:12px;border-radius:12px}.donate button{width:auto;height:auto;border:none;cursor:pointer;margin:0;font:16px Arial;background:#173880}.donate form{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#about{margin:52px 0}
 @media(max-width:940px){.duo,.panel{grid-template-columns:1fr}.duo h3{font-size:30px}.search{max-width:none;flex-basis:100%}nav{gap:16px}.duo svg{width:36%}}
 @media(max-width:700px){header{height:auto;flex-wrap:wrap;padding:20px 0;gap:16px}nav{width:100%;gap:8px;font-size:14px}nav a:first-child{display:inline}.github{display:none}.hero{padding-top:27px;display:block}canvas{width:100%;height:61vw}.intro p{max-width:100%;font-size:18px}.intro a{display:none}h1{font-size:14vw}.duo h3{font-size:23px}.duo p{font-size:15px}.duo svg{top:12%;width:41%}.filters button{font-size:14px;padding:0 12px}.panel article,.donate{padding:19px}.panel h3{font-size:23px}.donate button{font-size:14px;padding:13px}.section{padding:22px 0}#flow{margin-top:38px}}
+.panel article{cursor:zoom-in;transition:border-color .15s}.panel article:hover{border-color:#999}.preview{display:flex;align-items:center;width:auto;height:auto;border-radius:22px;border:1px solid #ccc;padding:8px 13px;font:14px Arial;gap:7px}.preview:before{content:'⛶';font-size:17px}.panel article:hover .preview{color:white;background:#191917}.preview:hover{outline:none}.topline,.modalhead,.modalfoot{display:flex;justify-content:space-between;align-items:center;gap:10px}dialog{border:0;width:min(94vw,920px);max-width:96vw;padding:0;background:#fafaf7;border-radius:18px;color:inherit}dialog::backdrop{background:#121217c9}body:has(dialog[open]){overflow:hidden}.modalhead,.modalfoot{padding:10px 18px}.modalhead h2{font-size:clamp(18px,3vw,26px);letter-spacing:-.04em}.modalhead button{font-size:28px;flex-shrink:0}.modalfoot{padding-block:16px;flex-wrap:wrap;font-size:14px}.modalfoot a:first-child{text-decoration:underline}.screen{background:#0b0b0e;display:block;cursor:zoom-in}.screen img{display:block;width:100%;height:auto;max-height:70dvh;object-fit:contain} @media(max-width:480px){.preview{padding:8px 10px;font-size:13px}.tag{font-size:11px;gap:6px}.modalfoot{padding:13px}.modalfoot a{font-size:13px}}
 </style></head>
 <body id="top"><header><a class="brand" href="#top"><span class="logo"><i></i><i></i><i></i></span>Trallis Studio</a><nav><a href="#studios">Web apps</a><a href="#flow">Audio plug-ins</a><a href="#install">Install</a><a class="github" href="#support">Donate ↘</a></nav></header>
 <div class="hero"><div class="intro"><div class="label">Independent software studio</div><h1>Trallis Studio<span>.</span></h1><p>Creative tools by Pablo Arellano for writing prompts, playing instruments and shaping sound.</p><a href="#flow">Browse 14 audio plug-ins ↓</a></div><canvas aria-label="Orange sculpture. Drag to rotate."></canvas></div>
@@ -37,6 +38,7 @@
 <section class="donate" id="support"><div><h2>Support the studio</h2><p>Downloads are free. Optional donations start at $4.99 USD.</p></div>
 <form action="https://www.paypal.com/donate" method="get">
 <input type="hidden" name="business" value="aztecbird@mac.com"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="item_name" value="Trallis Studio"><label>$ <input name="amount" type="number" aria-label="Donation in US dollars" required min="4.99" step="0.01" value="4.99"></label><button class="cta" type="submit">Donate with PayPal ↗</button></form></section>
+<dialog aria-labelledby="modalname"><div class="modalhead"><h2 id="modalname"></h2><button aria-label="Close preview" autofocus>×</button></div><a class="screen" target="_blank" rel="noopener"><img width="1400" height="1050" alt=""></a><div class="modalfoot"><a target="_blank" rel="noopener">Full-size image ↗</a><a class="download" download>↓ Download .fmx</a></div></dialog>
 <footer>© 2026 Trallis Studio<a href="#top">Back to top ↑</a></footer>
 <script>
 const data=[["Aura Shimmer Delay", "Aura_Shimmer_Delay_v6.fmx", "vst_effect"], ["Aura Verb", "Aura_Verb_v3.fmx", "vst_effect"], ["DryRoom", "DryRoom_v1.fmx", "vst_effect"], ["Echo Percussion Piano", "Echo_Percussion_Piano_v29.fmx", "vst_instrument"], ["Flow Chromatic Piano", "Flow_Chromatic_Piano_v9.fmx", "vst_instrument"], ["Flow Piano", "Flow_Piano_v11.fmx", "vst_instrument"], ["GR-MEGA Synthesizer", "GR-MEGA_Synthesizer_v16.fmx", "vst_instrument"], ["Granular Cloud FX", "Granular_Cloud_FX_v9.fmx", "vst_effect"], ["Granular Resonator FX", "Granular_Resonator_FX_v7.fmx", "vst_effect"], ["MPE Ambient Synth", "MPE_Ambient_Synth_v6.fmx", "vst_instrument"], ["MasterForge", "MasterForge_v3.fmx", "vst_effect"], ["Phoenix Hybrid Synth", "Phoenix_Hybrid_Synth_v4.fmx", "vst_instrument"], ["Quadra Poly Delay", "Quadra_Poly_Delay_v5.fmx", "vst_effect"], ["Vector Granular Synth", "Vector_Granular_Synth_v3.fmx", "vst_instrument"]];
@@ -69,9 +71,25 @@ el('output').textContent=list.length+' of 14 plug-ins'
 el('.empty').hidden=!!list.length
 panel.innerHTML=list.map(({name,file,kind,desc})=>{
 const id=file.split('_v')[0].toLowerCase().replaceAll('_','-')
-return '<article id="'+id+'"><div class="tag '+(kind===2?'fx':'')+'">'+(kind===1?'Instrument':'Effect')+'</div><h3><a href="#'+id+'">'+name+'</a><b>'+file.split('_').pop().split('.')[0]+'</b></h3><p>'+desc+'</p><div class="bottom"><a class="download" aria-label="Download '+name+' FMX" download href="fmx/'+file+'"><i>↓</i> Download .fmx</a><a href="#install">Install guide</a></div></article>'
+return '<article id="'+id+'"><div class="topline"><div class="tag '+(kind===2?'fx':'')+'">'+(kind===1?'Instrument':'Effect')+'</div><button class="preview" aria-haspopup="dialog" aria-label="Preview '+name+' interface">View interface</button></div><h3>'+name+'<b>' +file.split('_').pop().split('.')[0]+'</b></h3><p>'+desc+'</p><div class="bottom"><a class="download" aria-label="Download '+name+' FMX" download href="fmx/'+file+'"><i>↓</i> Download .fmx</a><a href="#install">Install guide</a></div></article>'
 }).join('')
 }
+const modal=el('dialog')
+panel.addEventListener('click',e=>{
+ const card=e.target.closest('article')
+ if(!card||e.target.closest('a')||window.getSelection().toString())return
+ const file=card.querySelector('.download').getAttribute('href')
+ const image=file.replace('fmx/','previews/').replace('.fmx','.webp')
+ const name=card.querySelector('h3').firstChild.textContent
+ el('#modalname').textContent=name+' · Interface preview'
+ el('.screen img').alt=name+' controls in Flow Music'
+ el('.screen img').src=el('.screen').href=el('.modalfoot a').href=image
+ el('dialog .download').href=file
+ card.querySelector('button').focus({preventScroll:true})
+ modal.showModal()
+})
+el('dialog button').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
 buttons.forEach((b,i)=>b.onclick=()=>{filter=i;render()})
 q.oninput=sort.onchange=render
 el('.reset').onclick=()=>{filter=0;q.value='';render();q.focus()}
