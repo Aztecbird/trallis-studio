@@ -17,7 +17,7 @@
 @media(max-width:940px){.duo,.panel{grid-template-columns:1fr}.duo h3{font-size:30px}.search{max-width:none;flex-basis:100%}nav{gap:16px}.duo svg{width:36%}}
 @media(max-width:700px){header{height:auto;flex-wrap:wrap;padding:20px 0;gap:16px}nav{width:100%;gap:8px;font-size:14px}nav a:first-child{display:inline}.github{display:none}.hero{padding-top:27px;display:block}canvas{width:100%;height:61vw}.intro p{max-width:100%;font-size:18px}.intro a{display:none}h1{font-size:14vw}.duo h3{font-size:23px}.duo p{font-size:15px}.duo svg{top:12%;width:41%}.filters button{font-size:14px;padding:0 12px}.panel article,.donate{padding:19px}.panel h3{font-size:23px}.donate button{font-size:14px;padding:13px}.section{padding:22px 0}#flow{margin-top:38px}}
 .panel article{cursor:zoom-in;transition:border-color .15s}.panel article:hover{border-color:#999}.preview{display:flex;align-items:center;width:auto;height:auto;border-radius:22px;border:1px solid #ccc;padding:8px 13px;font:14px Arial;gap:7px}.preview:before{content:'⛶';font-size:17px}.panel article:hover .preview{color:white;background:#191917}.preview:hover{outline:none}.topline,.modalhead,.modalfoot{display:flex;justify-content:space-between;align-items:center;gap:10px}dialog{border:0;width:min(94vw,920px);max-width:96vw;padding:0;background:#fafaf7;border-radius:18px;color:inherit}dialog::backdrop{background:#121217c9}body:has(dialog[open]){overflow:hidden}.modalhead,.modalfoot{padding:10px 18px}.modalhead h2{font-size:clamp(18px,3vw,26px);letter-spacing:-.04em}.modalhead button{font-size:28px;flex-shrink:0}.modalfoot{padding-block:16px;flex-wrap:wrap;font-size:14px}.modalfoot a:first-child{text-decoration:underline}.screen{background:#0b0b0e;display:block;cursor:zoom-in}.screen img{display:block;width:100%;height:auto;max-height:70dvh;object-fit:contain} @media(max-width:480px){.preview{padding:8px 10px;font-size:13px}.tag{font-size:11px;gap:6px}.modalfoot{padding:13px}.modalfoot a{font-size:13px}}
-</style></head>
+.panel .face{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:10px;background:#151519;margin:0 0 15px;cursor:zoom-in}.panel article{min-width:0}.panel article h3{margin:12px 0}.panel article .preview{font-weight:500}</style></head>
 <body id="top"><header><a class="brand" href="#top"><span class="logo"><i></i><i></i><i></i></span>Trallis Studio</a><nav><a href="#studios">Web apps</a><a href="#flow">Audio plug-ins</a><a href="#install">Install</a><a class="github" href="#support">Donate ↘</a></nav></header>
 <div class="hero"><div class="intro"><div class="label">Independent software studio</div><h1>Trallis Studio<span>.</span></h1><p>Creative tools by Pablo Arellano for writing prompts, playing instruments and shaping sound.</p><a href="#flow">Browse 14 audio plug-ins ↓</a></div><canvas aria-label="Orange sculpture. Drag to rotate."></canvas></div>
 <section id="studios"><div class="section"><h2>Web apps</h2><small>Pro Prompters</small></div>
@@ -71,7 +71,7 @@ el('output').textContent=list.length+' of 14 plug-ins'
 el('.empty').hidden=!!list.length
 panel.innerHTML=list.map(({name,file,kind,desc})=>{
 const id=file.split('_v')[0].toLowerCase().replaceAll('_','-')
-return '<article id="'+id+'"><div class="topline"><div class="tag '+(kind===2?'fx':'')+'">'+(kind===1?'Instrument':'Effect')+'</div><button class="preview" aria-haspopup="dialog" aria-label="Preview '+name+' interface">View interface</button></div><h3>'+name+'<b>' +file.split('_').pop().split('.')[0]+'</b></h3><p>'+desc+'</p><div class="bottom"><a class="download" aria-label="Download '+name+' FMX" download href="fmx/'+file+'"><i>↓</i> Download .fmx</a><a href="#install">Install guide</a></div></article>'
+return '<article id="'+id+'"><div class="topline"><div class="tag '+(kind===2?'fx':'')+'">'+(kind===1?'Instrument':'Effect')+'</div><button class="preview" aria-haspopup="dialog" aria-label="Preview '+name+' interface">Enlarge</button></div><h3>'+name+'<b>' +file.split('_').pop().split('.')[0]+'</b></h3><img class="face" width="1400" height="1050" src="previews/'+file.replace('.fmx','.webp')+'" alt="'+name+' interface"><p>'+desc+'</p><div class="bottom"><a class="download" aria-label="Download '+name+' FMX" download href="fmx/'+file+'"><i>↓</i> Download .fmx</a><a href="#install">Install guide</a></div></article>'
 }).join('')
 }
 const modal=el('dialog')
@@ -79,7 +79,7 @@ panel.addEventListener('click',e=>{
  const card=e.target.closest('article')
  if(!card||e.target.closest('a')||window.getSelection().toString())return
  const file=card.querySelector('.download').getAttribute('href')
- const image=file.replace('fmx/','previews/').replace('.fmx','.webp')
+ const image=card.querySelector('.face').getAttribute('src')
  const name=card.querySelector('h3').firstChild.textContent
  el('#modalname').textContent=name+' · Interface preview'
  el('.screen img').alt=name+' controls in Flow Music'
