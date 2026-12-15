@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trallis Studio — Software by Pablo Arellano</title>
+<meta name="description" content="Explore Pablo Arellano’s software for music, voice, social publishing and robotics.">
+<link rel="canonical" href="https://tralistudio.com/">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:89%;max-width:1450px;background:#f8f8f4;color:#191917;font:16px Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}header,nav,footer,.brand,.section,.controls{display:flex;align-items:center;justify-content:space-between}header{height:88px;border-bottom:1px solid #cccac3}.brand{font-weight:bold;font-size:23px;letter-spacing:-1.25px;gap:11px}.logo{display:flex;gap:3px;transform:skew(-19deg);margin:0 4px}.logo i{background:#ff551c;width:8px;height:29px}nav{gap:36px;font-size:15px}nav a:hover,footer a:hover{text-decoration:underline}.github{padding:10px 18px;border:1px solid;border-radius:30px}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(460px,40vw,640px)}.intro{z-index:1;pointer-events:none}.label,small{font:12px 'Courier New',monospace;letter-spacing:1.3px;text-transform:uppercase}.label:before{content:'';display:inline-block;width:9px;height:9px;background:#ff551c;border-radius:100%;margin-right:11px}h1{font-size:clamp(72px,7.9vw,139px);letter-spacing:-.085em;margin:24px 0 22px;line-height:.96;font-weight:600}h1 span{color:#ff551c}p{font-size:clamp(19px,1.55vw,25px);line-height:1.42;letter-spacing:-.035em;color:#52524d;max-width:24em;margin:0}canvas{position:absolute;width:49%;height:100%;right:0;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}
+.section{border-top:1px solid #cccac3;padding:30px 0 25px}h2{font-size:clamp(32px,3vw,49px);letter-spacing:-.06em;margin:0}sup{font:14px monospace;letter-spacing:0;margin-left:10px;vertical-align:top;display:inline-block;padding-top:5px}.controls{gap:4px}button{background:none;border:none;color:inherit;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}button[aria-pressed=true]{background:#191917;color:white}button:hover{outline:1px solid #999}main{display:grid;grid-template-columns:repeat(3,1fr);gap:45px 22px}.art{aspect-ratio:1.52;border-radius:16px;overflow:hidden;position:relative}.art svg{width:100%;height:100%;transition:transform .4s}.art:after{content:'↗';position:absolute;right:16px;top:16px;border-radius:50%;background:#ffffffdb;width:37px;text-align:center;line-height:37px;font-size:21px}main a:hover svg{transform:scale(1.055)}h3{margin:18px 0 8px;font-size:25px;letter-spacing:-1px}main p{font-size:17px;letter-spacing:-.02em}main.list{display:block}.list a{display:flex;align-items:center;gap:26px;padding:18px 0;border-top:1px solid #ddd}.list .art{width:145px;flex-shrink:0}.list .art:after{display:none}.list h3{margin-top:0}.list p{max-width:none}#about{margin:90px 0;border-top:1px solid #cccac3;padding-top:40px;display:grid;grid-template-columns:1fr 2fr}#about p{max-width:34em}footer{padding:28px 0;border-top:1px solid #cccac3;font-size:14px}
+@media(max-width:850px){main{grid-template-columns:1fr 1fr}.hero{min-height:390px}h1{font-size:8.6vw}.intro p{max-width:48vw}}
+@media(max-width:640px){header{height:70px}.brand{font-size:19px}.logo i{width:6px;height:22px}nav{gap:15px;font-size:14px}.github{padding:7px 10px}nav a:first-child{display:none}.hero{display:block;padding-top:48px}h1{font-size:14vw;margin:20px 0 16px}.intro p{max-width:none}canvas{position:relative;width:100%;height:78vw;display:block}main,#about{grid-template-columns:1fr;gap:26px}.section{padding:22px 0}h2{font-size:29px}.list .art{width:82px}.list a{gap:14px}.list h3{font-size:20px}.list p{font-size:15px}#about{margin:56px 0}footer{font-size:12px}}
+</style></head>
+<body id="top"><header><a class="brand" href="#top"><span class="logo"><i></i><i></i><i></i></span>Trallis Studio</a><nav><a href="#projects">Projects</a><a href="#about">About</a><a class="github" href="https://github.com/Aztecbird">GitHub ↗</a></nav></header>
+<div class="hero"><div class="intro"><div class="label">Independent software studio</div><h1>Trallis Studio<span>.</span></h1><p>Software by Pablo Arellano for making music, working with AI, and sharing creative work.</p></div><canvas aria-label="Orange ribbed sculpture. Drag horizontally to rotate."></canvas></div>
+<div class="section" id="projects"><h2>Projects<sup>(04)</sup></h2><div class="controls"><button aria-label="Grid view" aria-pressed="true"><svg width="16" height="16" fill="currentColor"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg></button><button aria-label="List view" aria-pressed="false"><svg width="18" height="16" stroke="currentColor" stroke-width="2"><path d="M0 2H18M0 8H18M0 14H18"/></svg></button></div></div>
+<main></main>
+<section id="about"><h2>About the studio</h2><p>I’m Pablo Arellano. Trallis Studio is where I share the software I build. Some projects start at the piano, like a tool for exploring variations on a melody. Others explore how voice assistants and robots can remember what matters. Each project links to its code on GitHub.</p></section>
+<footer>© 2026 Trallis Studio<a href="#top">Back to top ↑</a></footer>
+<script>
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const items=[
+['Blip AI','blip-ai','A local-first voice assistant for notes, messages, and calendar tasks.','#c5b6ff',repeat(35,i=>'<ellipse cx="225" cy="148" rx="118" ry="49" transform="rotate('+i*5.15+' 225 148)" fill="none" stroke="#321572" stroke-width="2.6"/>')],
+['MIDI Variation Lab','logic-midi-variation-lab','Generate MIDI variations for Logic Pro from sound and images.','#daef83',repeat(17,i=>{let h=32+148*Math.pow(Math.sin(i*.48+.9),2);return '<rect x="'+(92+i*16)+'" y="'+(148-h/2+27*Math.cos(i*.41))+'" width="12" height="'+h+'" rx="6" fill="#183c21"/>'})],
+['Social Publisher','social-publisher','Plan and schedule posts across platforms with a visual calendar.','#a8d4ff',repeat(8,i=>'<rect x="139" y="58" width="172" height="181" rx="24" fill="'+(i===7?'#143ede':'#d9efff')+'" stroke="#143ede" stroke-width="3" transform="rotate('+(i*8-32)+' 225 148)"/>')+'<path d="M189 161l78-54-29 91-14-36z" fill="white"/>'],
+['Robot Continuity Network','robot-continuity-network','A framework for moving identity, memory, and skills between robot bodies.','#ffb18e',repeat(12,i=>'<path d="M225 32L326 206H124Z" fill="none" stroke="#842400" stroke-width="3" transform="rotate('+i*10+' 225 148)"/>')]]
+const main=document.querySelector('main')
+main.innerHTML=items.map(([name,url,desc,color,art])=>'<a href="https://github.com/Aztecbird/'+url+'"><div class="art" style="background:'+color+'"><svg aria-hidden="true" viewBox="0 0 450 296">'+art+'</svg></div><div><h3>'+name+'</h3><p>'+desc+'</p></div></a>').join('')
+const buttons=document.querySelectorAll('button')
+buttons.forEach((b,i)=>b.onclick=()=>{main.classList.toggle('list',!!i);buttons.forEach(x=>x.setAttribute('aria-pressed',x===b))})
+</script>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+let angle=0,start=null
+function draw(){
+const {sin,cos,PI}=Math,w=canvas.width=canvas.clientWidth*2,h=canvas.height=canvas.clientHeight*2,s=Math.min(w/3.46,h/2.98)
+ctx.setTransform(s,0,0,s,w/2,h/2)
+const faces=[],N=84*8,M=64
+function row(i){
+let t=i*2*PI/N,a=t+angle,r=.5+.054*cos(3*a+.5)+.023*cos(84*t),z=.22*sin(2*a+.4),arr=[]
+for(let j=0;j<=M;j++){
+let b=j*2*PI/M,R=1.07+r*cos(b),x=R*cos(a),y=R*sin(a),v=z+r*sin(b),q=y*.61-v*.792
+arr.push([x*.883+q*.47,q*.883-x*.47,y*.792+v*.61])
+}return arr}
+let prev=row(0)
+for(let i=1;i<=N;i++){
+let next=row(i)
+for(let j=0;j<M;j++){
+let A=prev[j],B=next[j],C=next[j+1],D=prev[j+1],x=C[0]-A[0],y=C[1]-A[1],z=C[2]-A[2],u=D[0]-B[0],v=D[1]-B[1],k=D[2]-B[2],nz=x*v-y*u
+if(nz<=0)continue
+let nx=y*k-z*v,ny=z*u-x*k,l=Math.hypot(nx,ny,nz),light=(-.42*nx-.72*ny+.55*nz)/l,shine=Math.max(0,(-.27*nx-.42*ny+.864*nz)/l)**15
+let f=Math.max(.06,.44+.52*light+.11*A[2]+.1*cos((i-.5)*PI/4))
+faces.push([(A[2]+C[2])/2,A,B,C,D,'rgb('+Math.min(255,100+215*f)+','+(9+90*f+49*shine)+','+(2+22*f+64*shine)+')'])
+}prev=next}
+ctx.lineWidth=1.05/s;ctx.lineJoin='round'
+for(let [,a,b,c,d,color] of faces.sort((a,b)=>a[0]-b[0])){
+ctx.fillStyle=ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...c);ctx.lineTo(...d);ctx.closePath();ctx.stroke();ctx.fill()}
+}
+canvas.onpointerdown=e=>{start=e.clientX;canvas.setPointerCapture(e.pointerId)}
+canvas.onlostpointercapture=()=>start=null
+let pending=false
+canvas.onpointermove=e=>{if(start===null)return;angle+=(e.clientX-start)*.008;start=e.clientX;if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;draw()})}}
+window.addEventListener('resize',draw);draw()
+</script>
+</body></html>
