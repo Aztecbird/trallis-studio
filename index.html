@@ -24,9 +24,10 @@
 @media(max-width:940px){.duo,.panel{grid-template-columns:1fr}.duo h3{font-size:30px}.search{max-width:none;flex-basis:100%}nav{gap:16px}.duo svg{width:36%}}
 @media(max-width:700px){header{height:auto;flex-wrap:wrap;padding:20px 0;gap:16px}nav{width:100%;gap:8px;font-size:14px}nav a:first-child{display:inline}.github{display:none}.hero{padding-top:27px;display:block}canvas{width:100%;height:61vw}.intro p{max-width:100%;font-size:18px}.intro a{display:none}h1{font-size:14vw}.duo h3{font-size:23px}.duo p{font-size:15px}.duo svg{top:12%;width:41%}.filters button{font-size:14px;padding:0 12px}.panel article,.donate{padding:19px}.panel h3{font-size:23px}.donate button{font-size:14px;padding:13px}.section{padding:22px 0}#flow{margin-top:38px}}
 .panel article{cursor:zoom-in;transition:border-color .15s}.panel article:hover{border-color:#999}.preview{display:flex;align-items:center;width:auto;height:auto;border-radius:22px;border:1px solid #ccc;padding:8px 13px;font:14px Arial;gap:7px}.preview:before{content:'⛶';font-size:17px}.panel article:hover .preview{color:white;background:#191917}.preview:hover{outline:none}.topline,.modalhead,.modalfoot{display:flex;justify-content:space-between;align-items:center;gap:10px}dialog{border:0;width:min(94vw,920px);max-width:96vw;padding:0;background:#fafaf7;border-radius:18px;color:inherit}dialog::backdrop{background:#121217c9}body:has(dialog[open]){overflow:hidden}.modalhead,.modalfoot{padding:10px 18px}.modalhead h2{font-size:clamp(18px,3vw,26px);letter-spacing:-.04em}.modalhead button{font-size:28px;flex-shrink:0}.modalfoot{padding-block:16px;flex-wrap:wrap;font-size:14px}.modalfoot a:first-child{text-decoration:underline}.screen{background:#0b0b0e;display:block;cursor:zoom-in}.screen img{display:block;width:100%;height:auto;max-height:70dvh;object-fit:contain} @media(max-width:480px){.preview{padding:8px 10px;font-size:13px}.tag{font-size:11px;gap:6px}.modalfoot{padding:13px}.modalfoot a{font-size:13px}}
-.panel .face{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:10px;background:#151519;margin:0 0 15px;cursor:zoom-in}.panel article{min-width:0}.panel article h3{margin:12px 0}.panel article .preview{font-weight:500}</style></head>
-<body id="top"><header><a class="brand" href="#top"><span class="logo"><i></i><i></i><i></i></span>Trallis Studio</a><nav><a href="#studios">Web apps</a><a href="#flow">Audio plug-ins</a><a href="#install">Install</a><a class="github" href="#support">Donate ↘</a></nav></header>
+.panel .face{display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:10px;background:#151519;margin:0 0 15px;cursor:zoom-in}.panel article{min-width:0}.panel article h3{margin:12px 0}.panel article .preview{font-weight:500}.stats{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0 8px}.stat{flex:1;min-width:160px;padding:16px 20px;border-radius:16px;background:#fff;border:1px solid #e5e4dc;display:flex;flex-direction:column;gap:4px}.stat small{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#6e6d65}.stat strong{font-size:26px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.news{margin-top:34px;padding:clamp(22px,2.8vw,38px);border-radius:20px;background:#1a1a18;color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}.news p{color:#c9c8c0;margin-top:6px;max-width:34em}.news form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.news input{padding:12px 16px;border-radius:32px;border:1px solid #3c3c36;background:#262622;color:#fff;font-size:15px;min-width:240px}.news button{padding:12px 22px;border-radius:32px;border:0;background:#d9ee90;color:#1a1a18;font-size:15px;font-weight:600;cursor:pointer}.news button:hover{background:#e7f7b0}.news .msg{width:100%;font-size:13px;color:#d9ee90;margin-top:4px}</style></head>
+<body id="top"><header><a class="brand" href="#top"><span class="logo"><i></i><i></i><i></i></span>Trallis Studio</a><nav><a href="#studios">Web apps</a><a href="#flow">Audio plug-ins</a><a href="#news">News</a><a class="github" href="#support">Donate ↘</a></nav></header>
 <div class="hero"><div class="intro"><div class="label">Independent software studio</div><h1>Trallis Studio<span>.</span></h1><p>Creative tools by Pablo Arellano for writing prompts, playing instruments and shaping sound.</p><a href="#flow">Browse 14 audio plug-ins ↓</a></div><canvas aria-label="Orange sculpture. Drag to rotate."></canvas></div>
+<div class="stats" aria-label="Studio activity counters"><div class="stat"><small>Site Visits</small><strong id="cnt-visits">—</strong></div><div class="stat"><small>Web App Launches</small><strong id="cnt-apps">—</strong></div><div class="stat"><small>Plug-in Downloads</small><strong id="cnt-downloads">—</strong></div></div>
 <section id="studios"><div class="section"><h2>Web apps</h2><small>Pro Prompters</small></div>
 <div class="duo"><a href="https://verdant-spirit-nbj8.here.now/"><small>01 / Sound</small><h3>Trallis Music Studio</h3><p>Build music prompts for Suno.</p><span class="cta">Open app ↗</span><svg aria-hidden="true" viewBox="0 0 300 260" id="sound"></svg></a>
 <a href="https://quick-pickle-757y.here.now/"><small>02 / Image</small><h3>Trallis Art Studio</h3><p>Craft visual prompts for Nano Banana 3 and Midjourney.</p><span class="cta">Open app ↗</span><svg aria-hidden="true" viewBox="0 0 300 260" id="art"></svg></a>
@@ -44,6 +45,8 @@
 <li><strong>Open your music software.</strong> Look under Google Flow Music. For an instrument, add Flow Instrument to a software instrument track. For an effect, insert Flow Effect on a track with audio. Rescan plug-ins if needed.</li>
 <li><strong>Drag the FMX file into the plug-in window.</strong> Play notes to hear an instrument or start playback to hear an effect.</li></ol>
 <a href="https://support.google.com/flow/answer/18631279?hl=en">Google’s installation guide ↗</a></section>
+<section class="news" id="news"><div><h2>Get Studio News &amp; New Releases</h2><p>Register your email to hear when new Trallis web apps, Flow Music plug-ins, or major updates launch. No spam.</p></div>
+<form id="news-form"><input type="email" name="email" aria-label="Email address" placeholder="your@email.com" required><input type="hidden" name="_subject" value="New Trallis Studio Newsletter Subscriber"><button type="submit">Register for News →</button><div class="msg" id="news-msg" aria-live="polite"></div></form></section>
 <section class="donate" id="support"><div><h2>Support the studio</h2><p>Downloads are free. Optional donations start at $4.99 USD.</p></div>
 <form action="https://www.paypal.com/donate" method="get">
 <input type="hidden" name="business" value="aztecbird@mac.com"><input type="hidden" name="currency_code" value="USD"><input type="hidden" name="item_name" value="Trallis Studio"><label>$ <input name="amount" type="number" aria-label="Donation in US dollars" required min="4.99" step="0.01" value="4.99"></label><button class="cta" type="submit">Donate with PayPal ↗</button></form></section>
@@ -106,6 +109,30 @@ render()
 function jump(){let id=location.hash.slice(1);if(!id)return;if(!document.getElementById(id)){filter=0;q.value='';render()}document.getElementById(id)?.scrollIntoView()}
 window.addEventListener('hashchange',jump)
 window.addEventListener('load',jump)
+// Live visitor, app-launch, and download counters (counterapi.dev)
+const API='https://api.counterapi.dev/v1/tralistudio-com'
+const fmt=n=>typeof n==='number'?n.toLocaleString():'—'
+function hit(key,elId,inc){
+ fetch(API+'/'+key+(inc?'/up':'')).then(r=>r.json()).then(d=>{if(d&&typeof d.count==='number')el('#'+elId).textContent=fmt(d.count)}).catch(()=>{})
+}
+hit('visits','cnt-visits',true)
+hit('apps','cnt-apps',false)
+hit('downloads','cnt-downloads',false)
+document.querySelectorAll('.duo a').forEach(a=>a.addEventListener('click',()=>hit('apps','cnt-apps',true)))
+document.addEventListener('click',e=>{if(e.target.closest('a.download'))hit('downloads','cnt-downloads',true)})
+// Newsletter registration via FormSubmit (delivers directly to aztecbird@mac.com)
+const nf=el('#news-form'),nm=el('#news-msg')
+nf.addEventListener('submit',async e=>{
+ e.preventDefault()
+ const email=nf.email.value.trim()
+ if(!email)return
+ nm.textContent='Registering…'
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/aztecbird@mac.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email,_subject:'New Trallis Studio Subscriber',source:'tralistudio.com'})})
+  if(r.ok){nm.textContent='Registered! You will receive Trallis Studio news & release updates.';nf.reset()}
+  else{nm.textContent='Could not register right now — please try again.'}
+ }catch{nm.textContent='Could not register right now — please try again.'}
+})
 </script>
 <script>
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
