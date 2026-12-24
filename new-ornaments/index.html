@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flow Ornaments — Style Blend Grid</title>
+  <style>
+    :root { color-scheme: dark; --bg: #121216; --panel: #19191f; --card: #141419; --border: #27272f; --amber: #f59e0b; --text: #f5f5f4; --muted: #a8a29e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; display: flex; justify-content: center; }
+    .app { width: 100%; max-width: 1120px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    header, .blend-bar { padding: 14px 20px; border-bottom: 1px solid var(--border); background: #15151a; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .blend-bar { background: var(--card); flex-direction: column; align-items: stretch; }
+    h1 { margin: 0; font-size: 16px; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--border); background: #22222a; color: var(--text); padding: 6px 10px; font-size: 12px; }
+    button.primary { background: var(--amber); color: #111; border-color: var(--amber); font-weight: 600; }
+    button.active { border-color: var(--amber); background: rgba(245,158,11,0.16); color: #fcd34d; }
+    .era-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; }
+    .era-card { text-align: left; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: #18181f; opacity: 0.72; display: flex; flex-direction: column; gap: 6px; }
+    .era-card.on { opacity: 1; border-color: var(--amber); background: rgba(245,158,11,0.14); }
+    .badge { font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; background: #27272f; color: var(--muted); }
+    .era-card.on .badge { background: var(--amber); color: #111; }
+    .main-grid { display: grid; grid-template-columns: 1.35fr 1fr; }
+    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+    .pane { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .pane.left { border-right: 1px solid var(--border); }
+    .orn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; max-height: 360px; overflow: auto; }
+    .orn-card { border: 1px solid var(--border); background: var(--card); border-radius: 12px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
+    .orn-card.sel { border-color: var(--amber); background: rgba(245,158,11,0.10); }
+    .keys { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+    @media (max-width: 640px) { .keys { grid-template-columns: repeat(5, 1fr); } }
+    .key-btn { height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 4px; }
+    .ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+    .ctrl-top { display: flex; justify-content: space-between; color: #d6d3d1; }
+    input[type=range] { accent-color: var(--amber); }
+    pre { margin: 0; padding: 12px; background: #0e0e12; font-family: ui-monospace, monospace; font-size: 11px; line-height: 1.45; overflow: auto; max-height: 280px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>Flow Ornaments · Style Blend Grid</h1>
+      <div class="sub">Click any style block to enable/disable and blend Ornaments × Harmony × Feel</div>
+    </div>
+    <div class="row">
+      <button id="btn-blend" class="active">Hear Style Blend</button>
+      <select id="sel-scale"></select>
+      <label class="row" style="font-size:12px">BPM <input id="rng-bpm" type="range" min="52" max="140" value="88" style="width:72px" /><span id="lbl-bpm">88</span></label>
+    </div>
+  </header>
+  <div class="blend-bar">
+    <div class="row" style="justify-content:space-between">
+      <div id="active-pills" class="row"></div>
+      <div class="row">
+        <button data-preset="french_baroque,classic_jazz">Baroque × Jazz</button>
+        <button data-preset="romantic,impressionist">Romantic × Impressionist</button>
+        <button data-preset="german_baroque,modern_jazz">Baroque × Modern Jazz</button>
+      </div>
+    </div>
+    <div id="era-grid" class="era-grid"></div>
+  </div>
+  <div class="main-grid">
+    <div class="pane left">
+      <div class="row" style="justify-content:space-between"><strong id="orn-count" style="font-size:12px"></strong><span id="status-line" class="sub" style="color:#fcd34d"></span></div>
+      <div id="orn-grid" class="orn-grid"></div>
+      <div style="border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card);display:flex;flex-direction:column;gap:10px">
+        <div class="row" style="justify-content:space-between">
+          <span style="font-size:12px;font-weight:600">Blended Harmony &amp; Test Keys</span>
+          <span id="detect-badges" class="sub"></span>
+        </div>
+        <div id="chord-pads" class="row"></div>
+        <div id="test-keys" class="keys"></div>
+      </div>
+    </div>
+    <div class="pane">
+      <div style="border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--card);display:flex;flex-direction:column;gap:10px">
+        <div class="row" style="justify-content:space-between">
+          <strong style="font-size:12px">Adaptive Blend &amp; Scripter</strong>
+          <label style="font-size:11px"><input id="chk-autokey" type="checkbox" checked /> Auto-detect key</label>
+        </div>
+        <select id="sel-mode"><option value="auto">Auto-Adapt Blended Styles</option><option value="locked">Locked to Selected Ornament</option></select>
+        <div class="ctrl"><div class="ctrl-top"><span>Hold before ornament</span><span id="v-hold">0.45 beats</span></div><input id="r-hold" type="range" min="0.2" max="1.5" step="0.05" value="0.45" /></div>
+        <div class="ctrl"><div class="ctrl-top"><span>Ornament speed</span><span id="v-speed">0.13 beats</span></div><input id="r-speed" type="range" min="0.08" max="0.25" step="0.01" value="0.13" /></div>
+        <div class="ctrl"><div class="ctrl-top"><span>Space between ornaments</span><span id="v-space">5 beats</span></div><input id="r-space" type="range" min="1" max="12" step="1" value="5" /></div>
+        <div class="ctrl"><div class="ctrl-top"><span>Melody from pitch</span><span id="v-pitch">66</span></div><input id="r-pitch" type="range" min="36" max="96" step="1" value="66" /></div>
+        <div class="ctrl"><div class="ctrl-top"><span>Follow neighbours</span><span id="v-follow">100%</span></div><input id="r-follow" type="range" min="0" max="100" step="1" value="100" /></div>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#0e0e12">
+        <div class="row" style="justify-content:space-between;padding:8px 12px;background:#141419">
+          <span style="font-size:12px">MIDI FX Scripter Code</span>
+          <div class="row"><button id="btn-dl">.js</button><button id="btn-copy" class="primary">Copy Script</button></div>
+        </div>
+        <pre id="code-out"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const ERAS = [{"id":"gregorian","name":"Gregorian Plainchant","dates":"c. 600–1100","ornamentCount":4,"flavor":"Modal unison & neumatic chant","scalePcs":[2,4,5,7,9,11,0],"defaultRootMidi":62,"swingRatio":0.52,"padLabels":["I5","ii","IV5","v","VII"],"chordIntervals":[[0,7,12],[2,9,14],[5,12,17],[7,14,19],[-2,5,10]],"ornaments":[{"id":"quilisma","eraId":"gregorian","name":"Quilisma","subtitle":"Trembling Passing Neume","symbol":"∿","description":"Light undulating pitch oscillation bridging an ascending third in free chant rhythm.","harmonicCue":"Ascending third across open modal fifths","steps":[{"degreeOffset":-1,"durMult":0.85,"velDelta":-6},{"degreeOffset":0,"durMult":0.75,"velDelta":-3},{"degreeOffset":-1,"durMult":0.75,"velDelta":-5},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"pes_subbipunctis","eraId":"gregorian","name":"Podatus & Climacus","subtitle":"Rising-Falling Neume","symbol":"⟋╲","description":"Sweeps upward to the upper modal tone then cascades down onto the reciting pitch.","harmonicCue":"Modal reciting tone arrival","steps":[{"degreeOffset":-1,"durMult":1.1,"velDelta":-4},{"degreeOffset":1,"durMult":1.1,"velDelta":-2},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"pressus","eraId":"gregorian","name":"Pressus","subtitle":"Doubled Repercussion","symbol":"··","description":"Gentle repeated unison pulse emphasizing a cadential modal syllable before resting.","harmonicCue":"Open fifth cadence or finalis rest","steps":[{"degreeOffset":0,"durMult":1.15,"velDelta":-3},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"liquescent","eraId":"gregorian","name":"Liquescent","subtitle":"Softened Closing Tone","symbol":"◡","description":"Anticipates the next modal step softly, rounding off a sustained phrase ending.","harmonicCue":"Stepwise modal closure","steps":[{"degreeOffset":0,"durMult":1.25,"velDelta":0},{"degreeOffset":-1,"durMult":0.9,"velDelta":-8,"hold":true}]}]},{"id":"renaissance","name":"Renaissance Keyboard & Polyphony","dates":"c. 1450–1600","ornamentCount":4,"flavor":"Polyphonic suspension & virginal divisions","scalePcs":[7,9,11,0,2,4,5],"defaultRootMidi":67,"swingRatio":0.5,"padLabels":["I","ii","IV","v","bVII"],"chordIntervals":[[0,4,7],[2,5,9],[5,9,12],[7,10,14],[-2,2,5]],"ornaments":[{"id":"groppo","eraId":"renaissance","name":"Groppo","subtitle":"Cadential Turn-Trill","symbol":"∽","description":"Measured rhythmic oscillation around the cadential leading tone closing into the tonic.","harmonicCue":"4-3 suspension or cadential leading tone","steps":[{"degreeOffset":1,"durMult":1,"velDelta":-2},{"degreeOffset":0,"durMult":1,"velDelta":0},{"degreeOffset":1,"durMult":1,"velDelta":-2},{"degreeOffset":-1,"durMult":1,"velDelta":-3},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"tremolo_ren","eraId":"renaissance","name":"Tremolo (Double-Stroke)","subtitle":"Virginalist Shake","symbol":"⫽","description":"Crisp repeated upper-neighbor shake used in early keyboard divisions.","harmonicCue":"Steady triad or open fifth downbeat","steps":[{"degreeOffset":0,"durMult":0.85,"velDelta":0},{"degreeOffset":1,"durMult":0.85,"velDelta":-3},{"degreeOffset":0,"durMult":0.85,"velDelta":0},{"degreeOffset":1,"durMult":0.85,"velDelta":-3},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"tirata","eraId":"renaissance","name":"Tirata","subtitle":"Scalic Diminution","symbol":"↗","description":"Rapid diatonic scalar run sweeping up across a fourth into the held melody pitch.","harmonicCue":"Wide upward melodic leap","steps":[{"degreeOffset":-3,"durMult":0.75,"velDelta":-7},{"degreeOffset":-2,"durMult":0.75,"velDelta":-5},{"degreeOffset":-1,"durMult":0.75,"velDelta":-2},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"mordent_ren","eraId":"renaissance","name":"Early Mordent","subtitle":"Single-Stroke Dip","symbol":"𝆝","description":"Clean single dip to the lower diatonic step to mark a contrapuntal entry.","harmonicCue":"Root or 5th contrapuntal entry","steps":[{"degreeOffset":0,"durMult":0.85,"velDelta":0},{"degreeOffset":-1,"durMult":0.85,"velDelta":-4},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]}]},{"id":"french_baroque","name":"French Baroque","dates":"c. 1680–1764","ornamentCount":5,"flavor":"Harpsichord agréments & notes inégales","scalePcs":[6,8,10,11,1,3,5],"defaultRootMidi":66,"swingRatio":0.6,"padLabels":["I","ii","IV","V7","vi"],"chordIntervals":[[0,4,7],[2,5,9],[5,9,12],[7,11,14,17],[9,12,16]],"ornaments":[{"id":"tremblement","eraId":"french_baroque","name":"Tremblement","subtitle":"Trill / Cadence","symbol":"tr / m̃","description":"Begins on the beat from the upper diatonic neighbor, alternating with subtle acceleration and turned close.","harmonicCue":"Cadential 4th, 7th, or 2nd over dominant/bass","steps":[{"degreeOffset":1,"durMult":1.15,"velDelta":-2},{"degreeOffset":0,"durMult":1.05,"velDelta":0},{"degreeOffset":1,"durMult":0.95,"velDelta":-2},{"degreeOffset":0,"durMult":0.9,"velDelta":0},{"degreeOffset":1,"durMult":0.85,"velDelta":-3},{"degreeOffset":-1,"durMult":0.95,"velDelta":-4},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"pince","eraId":"french_baroque","name":"Pincé","subtitle":"Mordent","symbol":"𝆝","description":"Quick crisp alternation from main note to lower diatonic neighbor and back, snapped on the beat.","harmonicCue":"Stable root or 5th arrival","steps":[{"degreeOffset":0,"durMult":0.85,"velDelta":0},{"degreeOffset":-1,"durMult":0.85,"velDelta":-4},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"port_de_voix","eraId":"french_baroque","name":"Port de voix","subtitle":"Rising Appoggiatura","symbol":"⌒♪","description":"Grace note from the lower diatonic step leaning on the beat, resolving with a light pincé.","harmonicCue":"Ascending stepwise approach","steps":[{"degreeOffset":-1,"durMult":1.5,"velDelta":-5},{"degreeOffset":0,"durMult":0.9,"velDelta":0},{"degreeOffset":-1,"durMult":0.8,"velDelta":-4},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"coule","eraId":"french_baroque","name":"Coulé","subtitle":"Falling Grace Note","symbol":"╲","description":"Gentle descending passing note from above, bridging a falling third or softening a strong beat.","harmonicCue":"Descending third or falling leap","steps":[{"degreeOffset":1,"durMult":1.35,"velDelta":-6},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"arpege","eraId":"french_baroque","name":"Arpège","subtitle":"Style brisé","symbol":"≀","description":"Delicate rolled chord bottom-to-top, holding each note for shimmering resonance.","harmonicCue":"Sustained open chordal harmony","steps":[{"degreeOffset":0,"durMult":1,"velDelta":-6,"hold":true},{"degreeOffset":2,"durMult":1,"velDelta":-3,"hold":true},{"degreeOffset":4,"durMult":1,"velDelta":-1,"hold":true},{"degreeOffset":7,"durMult":1,"velDelta":0,"hold":true}]}]},{"id":"german_baroque","name":"German Baroque","dates":"c. 1685–1750","ornamentCount":4,"flavor":"Contrapuntal motor & structural manieren","scalePcs":[2,4,5,7,9,10,0],"defaultRootMidi":62,"swingRatio":0.5,"padLabels":["i","ii°","iv","V7","VI"],"chordIntervals":[[0,3,7],[2,5,8],[5,8,12],[7,11,14,17],[8,12,15]],"ornaments":[{"id":"triller","eraId":"german_baroque","name":"Triller","subtitle":"Upper-Note Trill","symbol":"tr","description":"Starts on upper neighbor on the beat with even alternations, ending with a Nachschlag turn.","harmonicCue":"Cadential 4th, 7th, or 2nd over dominant","steps":[{"degreeOffset":1,"durMult":1,"velDelta":-2},{"degreeOffset":0,"durMult":1,"velDelta":0},{"degreeOffset":1,"durMult":1,"velDelta":-2},{"degreeOffset":0,"durMult":1,"velDelta":0},{"degreeOffset":-1,"durMult":1,"velDelta":-3},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"pralltriller","eraId":"german_baroque","name":"Pralltriller","subtitle":"Inverted Mordent","symbol":"𝆜","description":"Fast crisp upper-neighbor snap starting on the beat and settling immediately onto the main note.","harmonicCue":"Descending step onto 3rd or 5th","steps":[{"degreeOffset":1,"durMult":0.75,"velDelta":-2},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"mordent","eraId":"german_baroque","name":"Mordent","subtitle":"Lower Half-Step Mordent","symbol":"𝆝","description":"Main note to raised half-step lower neighbor and straight back to main, brisk on the beat.","harmonicCue":"Strong root/5th downbeat arrival","steps":[{"degreeOffset":0,"durMult":0.8,"velDelta":0},{"degreeOffset":0,"semitoneOffset":-1,"durMult":0.8,"velDelta":-3},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"doppelschlag","eraId":"german_baroque","name":"Doppelschlag","subtitle":"Turn","symbol":"∽","description":"Four-note turn orbiting cleanly around the main pitch.","harmonicCue":"Lyrical 3rd or 6th over steady harmony","steps":[{"degreeOffset":1,"durMult":0.95,"velDelta":-2},{"degreeOffset":0,"durMult":0.95,"velDelta":0},{"degreeOffset":-1,"durMult":0.95,"velDelta":-3},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]}]},{"id":"classical","name":"Classical","dates":"c. 1750–1820","ornamentCount":4,"flavor":"Galant clarity, balanced phrases & Alberti pulse","scalePcs":[0,2,4,5,7,9,11],"defaultRootMidi":60,"swingRatio":0.5,"padLabels":["I","ii6","IV","V7","vi"],"chordIntervals":[[0,4,7],[2,5,9],[5,9,12],[7,11,14,17],[9,12,16]],"ornaments":[{"id":"vorschlag","eraId":"classical","name":"Long Appoggiatura","subtitle":"Expressive Sigh","symbol":"♪⌒","description":"Leaning upper dissonance taking weight on the beat before resolving smoothly downward.","harmonicCue":"Strong-beat suspension over V7 or I","steps":[{"degreeOffset":1,"durMult":1.85,"velDelta":2},{"degreeOffset":0,"durMult":1,"velDelta":-4,"hold":true}]},{"id":"classical_turn","eraId":"classical","name":"Galant Turn","subtitle":"Gruppetto","symbol":"∽","description":"Even, singing four-note turn linking melodic phrases with classical poise.","harmonicCue":"Mid-phrase melody over Alberti harmony","steps":[{"degreeOffset":0,"durMult":0.9,"velDelta":0},{"degreeOffset":1,"durMult":0.9,"velDelta":-2},{"degreeOffset":0,"durMult":0.9,"velDelta":-1},{"degreeOffset":-1,"durMult":0.9,"velDelta":-3},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"acciaccatura","eraId":"classical","name":"Acciaccatura","subtitle":"Crushed Grace Note","symbol":"𝆔","description":"Razor-fast chromatic lower grace note snapped directly into the principal tone.","harmonicCue":"Playful staccato arrival on root or 3rd","steps":[{"degreeOffset":0,"semitoneOffset":-1,"durMult":0.55,"velDelta":-4},{"degreeOffset":0,"durMult":1,"velDelta":2,"hold":true}]},{"id":"cadential_trill_cl","eraId":"classical","name":"Cadential Trill","subtitle":"Main-to-Upper Trill","symbol":"tr","description":"Transparent alternating trill starting on the principal tone with a crisp turned exit.","harmonicCue":"Dominant 7th cadence preparation","steps":[{"degreeOffset":0,"durMult":0.95,"velDelta":0},{"degreeOffset":1,"durMult":0.95,"velDelta":-2},{"degreeOffset":0,"durMult":0.95,"velDelta":0},{"degreeOffset":1,"durMult":0.95,"velDelta":-2},{"degreeOffset":-1,"durMult":0.95,"velDelta":-3},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]}]},{"id":"romantic","name":"Romantic Piano","dates":"c. 1820–1900","ornamentCount":4,"flavor":"Singing rubato, fioritura & rolled cantabile","scalePcs":[3,5,7,8,10,0,2],"defaultRootMidi":63,"swingRatio":0.55,"padLabels":["I","ii7","IVadd9","V9","vi7"],"chordIntervals":[[0,4,7,12],[2,5,9,12],[5,9,12,19],[7,11,14,17,21],[9,12,16,19]],"ornaments":[{"id":"fioritura","eraId":"romantic","name":"Nocturne Fioritura","subtitle":"Lyrical Turn-Flourish","symbol":"∿✧","description":"Fluid rubato filigree rising smoothly through upper neighbors and settling gently.","harmonicCue":"Lyrical held 3rd or 6th over lush arpeggio","steps":[{"degreeOffset":1,"durMult":1.15,"velDelta":-4},{"degreeOffset":2,"durMult":0.95,"velDelta":-3},{"degreeOffset":1,"durMult":0.85,"velDelta":-4},{"degreeOffset":0,"durMult":0.85,"velDelta":-2},{"degreeOffset":-1,"durMult":1.05,"velDelta":-5},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"chromatic_slide","eraId":"romantic","name":"Chromatic Inflection","subtitle":"Sighing Half-Step","symbol":"↗","description":"Expressive chromatic lower-neighbor glide leaning tenderly into the target melody note.","harmonicCue":"Chromatic inner-voice tension","steps":[{"degreeOffset":0,"semitoneOffset":-2,"durMult":1.05,"velDelta":-7},{"degreeOffset":0,"semitoneOffset":-1,"durMult":1.15,"velDelta":-4},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"grand_arpeggio","eraId":"romantic","name":"Grand Rolled Chord","subtitle":"Pedaled Harp Sweep","symbol":"≀","description":"Wide sweeping roll up the chord tones with warm dynamic crescendo and full sustain.","harmonicCue":"Broad open Romantic harmony","steps":[{"degreeOffset":-4,"durMult":0.95,"velDelta":-8,"hold":true},{"degreeOffset":-2,"durMult":0.9,"velDelta":-5,"hold":true},{"degreeOffset":0,"durMult":0.9,"velDelta":-2,"hold":true},{"degreeOffset":2,"durMult":1,"velDelta":0,"hold":true}]},{"id":"delicate_gruppetto","eraId":"romantic","name":"Rubato Gruppetto","subtitle":"Velvet Turn","symbol":"∽","description":"Delayed, languid four-note turn breathing gently before resolving into the bar.","harmonicCue":"Dominant 9th or tonic suspension","steps":[{"degreeOffset":1,"durMult":1.25,"velDelta":-4},{"degreeOffset":0,"durMult":1.05,"velDelta":-2},{"degreeOffset":0,"semitoneOffset":-1,"durMult":1,"velDelta":-5},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]}]},{"id":"post_romantic","name":"Post-Romantic","dates":"c. 1890–1930","ornamentCount":3,"flavor":"Late chromatic yearning & orchestral weight","scalePcs":[1,3,4,6,8,9,11],"defaultRootMidi":61,"swingRatio":0.54,"padLabels":["i9","bII7","iv7","V7b9","VI7"],"chordIntervals":[[0,3,7,14],[1,5,8,11],[5,8,12,15],[7,11,14,17,20],[8,12,15,19]],"ornaments":[{"id":"yearning_appogg","eraId":"post_romantic","name":"Chromatic Appoggiatura","subtitle":"Yearning Suspension","symbol":"♯⌒","description":"Heavy half-step tension leaning far into the beat before dissolving onto the chord tone.","harmonicCue":"Lush chromatic 9th or b9 chord","steps":[{"degreeOffset":0,"semitoneOffset":1,"durMult":1.9,"velDelta":3},{"degreeOffset":0,"durMult":1,"velDelta":-3,"hold":true}]},{"id":"bell_cascade","eraId":"post_romantic","name":"Bell-Tone Cascade","subtitle":"Thickened Arpeggio","symbol":"≀❖","description":"Dense stacked fifth-and-octave roll evoking tolling piano resonance.","harmonicCue":"Full dark minor or bII chord","steps":[{"degreeOffset":-3,"durMult":0.9,"velDelta":-6,"hold":true},{"degreeOffset":0,"durMult":0.9,"velDelta":-2,"hold":true},{"degreeOffset":4,"durMult":1,"velDelta":2,"hold":true}]},{"id":"dramatic_turn","eraId":"post_romantic","name":"Dramatic Chromatic Turn","subtitle":"Weighted Ornament","symbol":"∽","description":"Broad chromatic orbit wrapping upper diatonic and raised lower half-step.","harmonicCue":"High-tension dominant arrival","steps":[{"degreeOffset":1,"durMult":1.15,"velDelta":0},{"degreeOffset":0,"durMult":1,"velDelta":-1},{"degreeOffset":0,"semitoneOffset":-1,"durMult":1,"velDelta":-3},{"degreeOffset":0,"durMult":1,"velDelta":2,"hold":true}]}]},{"id":"impressionist","name":"Impressionist","dates":"c. 1890–1930","ornamentCount":4,"flavor":"Pentatonic shimmer, quartal clouds & whole-tone wash","scalePcs":[0,2,4,6,7,9,11],"defaultRootMidi":60,"swingRatio":0.53,"padLabels":["Imaj9","II7","IVmaj7#11","V11","vi9"],"chordIntervals":[[0,4,7,11,14],[2,6,9,12],[5,9,11,16],[7,12,14,17],[9,12,16,19,23]],"ornaments":[{"id":"pentatonic_ripple","eraId":"impressionist","name":"Pentatonic Ripple","subtitle":"Water-Light Flourish","symbol":"≈","description":"Weightless ascending pentatonic shimmer floating into the held harmonic color tone.","harmonicCue":"Maj9 or Lydian #11 color chord","steps":[{"degreeOffset":-2,"durMult":0.9,"velDelta":-9},{"degreeOffset":1,"durMult":0.85,"velDelta":-7},{"degreeOffset":2,"durMult":0.85,"velDelta":-5},{"degreeOffset":0,"durMult":1,"velDelta":-2,"hold":true}]},{"id":"quartal_roll","eraId":"impressionist","name":"Quartal Mist Roll","subtitle":"Stacked Fourths","symbol":"≀₄","description":"Softly rolled stack of fourths and fifths creating suspended acoustic haze.","harmonicCue":"Open modal or sus11 pad","steps":[{"degreeOffset":0,"semitoneOffset":-5,"durMult":1.05,"velDelta":-8,"hold":true},{"degreeOffset":0,"durMult":1.05,"velDelta":-4,"hold":true},{"degreeOffset":0,"semitoneOffset":5,"durMult":1.05,"velDelta":-2,"hold":true},{"degreeOffset":0,"semitoneOffset":12,"durMult":1,"velDelta":0,"hold":true}]},{"id":"whole_tone_glide","eraId":"impressionist","name":"Whole-Tone Glide","subtitle":"Floating Passing Steps","symbol":"◌","description":"Whole-step upper shimmer blurring metric gravity before settling on the main pitch.","harmonicCue":"Ambiguous dominant or #11 harmony","steps":[{"degreeOffset":0,"semitoneOffset":4,"durMult":0.95,"velDelta":-8},{"degreeOffset":0,"semitoneOffset":2,"durMult":0.95,"velDelta":-5},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"echo_grace","eraId":"impressionist","name":"Octave Echo Grace","subtitle":"Bell Overtone","symbol":"°","description":"Whispered upper-octave harmonic grace note blooming gently into the melody.","harmonicCue":"Soft tonic or vi9 resonance","steps":[{"degreeOffset":0,"semitoneOffset":12,"durMult":1,"velDelta":-10},{"degreeOffset":0,"durMult":1,"velDelta":-2,"hold":true}]}]},{"id":"expressionist","name":"Expressionist / Free Atonal","dates":"c. 1905–1925","ornamentCount":3,"flavor":"Angular leaps, minor-ninth shards & pointillism","scalePcs":[0,1,4,5,7,8,11],"defaultRootMidi":60,"swingRatio":0.5,"padLabels":["[0,1,4]","[0,1,6]","[0,4,8]","[0,3,6]","[0,2,6]"],"chordIntervals":[[0,1,4],[0,6,13],[0,4,8],[0,3,6,11],[0,2,6,10]],"ornaments":[{"id":"klangfarben_leap","eraId":"expressionist","name":"Klangfarben Shard","subtitle":"Minor-Ninth Flick","symbol":"⚡","description":"Angular major-seventh / minor-ninth grace flick snapping sharply into the held pitch.","harmonicCue":"Dissonant [0,1,4] or tritone cluster","steps":[{"degreeOffset":0,"semitoneOffset":11,"durMult":0.65,"velDelta":-2},{"degreeOffset":0,"semitoneOffset":-1,"durMult":0.65,"velDelta":2},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"tritone_tremolo","eraId":"expressionist","name":"Tritone Flutter","subtitle":"Nervous Alternation","symbol":"⧖","description":"Rapid alternation between principal pitch and tritone/semitone tension.","harmonicCue":"Suspended [0,1,6] tension","steps":[{"degreeOffset":0,"semitoneOffset":6,"durMult":0.7,"velDelta":0},{"degreeOffset":0,"durMult":0.7,"velDelta":-2},{"degreeOffset":0,"semitoneOffset":1,"durMult":0.7,"velDelta":1},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]},{"id":"cluster_roll","eraId":"expressionist","name":"Chromatic Cluster Snap","subtitle":"Tight Bite","symbol":"▓","description":"Rapidly stacked semitone cluster rolling upward into a stark held tone.","harmonicCue":"Dense atonal chord arrival","steps":[{"degreeOffset":0,"semitoneOffset":-2,"durMult":0.6,"velDelta":-3,"hold":true},{"degreeOffset":0,"semitoneOffset":-1,"durMult":0.6,"velDelta":-1,"hold":true},{"degreeOffset":0,"durMult":1,"velDelta":2,"hold":true}]}]},{"id":"classic_jazz","name":"Classic Jazz (Swing & Bebop)","dates":"c. 1930–1955","ornamentCount":4,"flavor":"Swung eighths, enclosures & blues inflections","scalePcs":[5,7,9,10,0,2,4],"defaultRootMidi":65,"swingRatio":0.64,"padLabels":["Imaj6","ii7","IV7","V13","vi7"],"chordIntervals":[[0,4,7,9,14],[2,5,9,12],[5,9,12,15],[7,11,15,17,21],[9,12,16,19]],"ornaments":[{"id":"bebop_enclosure","eraId":"classic_jazz","name":"Bebop Enclosure","subtitle":"Chromatic Surround","symbol":"⌒◡","description":"Swung upper-diatonic to lower-chromatic enclosure targeting the chord tone on the beat.","harmonicCue":"ii7-V13 turnaround or chord 3rd/7th","steps":[{"degreeOffset":1,"durMult":1.15,"velDelta":-3},{"degreeOffset":0,"semitoneOffset":-1,"durMult":0.85,"velDelta":-1},{"degreeOffset":0,"durMult":1,"velDelta":2,"hold":true}]},{"id":"blue_scoop","eraId":"classic_jazz","name":"Blue Note Scoop","subtitle":"Half-Step Crush","symbol":"↗♭","description":"Crisp swung grace slide from a half-step below into the held 3rd or 5th.","harmonicCue":"Bluesy I6 or IV7 arrival","steps":[{"degreeOffset":0,"semitoneOffset":-1,"durMult":0.75,"velDelta":-5},{"degreeOffset":0,"durMult":1,"velDelta":2,"hold":true}]},{"id":"swing_shake","eraId":"classic_jazz","name":"Swing Shake","subtitle":"Triplet Flip","symbol":"𝆝♭","description":"Punchy brass-style upper-third shake settling back onto the swung melody pitch.","harmonicCue":"Strong V13 or tonic peak","steps":[{"degreeOffset":0,"durMult":0.9,"velDelta":0},{"degreeOffset":2,"durMult":0.85,"velDelta":-2},{"degreeOffset":0,"durMult":0.85,"velDelta":1},{"degreeOffset":2,"durMult":0.8,"velDelta":-2},{"degreeOffset":0,"durMult":1,"velDelta":2,"hold":true}]},{"id":"stride_roll","eraId":"classic_jazz","name":"Stride Roll","subtitle":"Spread 6th/9th Voicing","symbol":"≀₉","description":"Quick piano-style rolled 10th-and-6th chord voicing with warm swung bounce.","harmonicCue":"Sustained Imaj6 or vi7","steps":[{"degreeOffset":-3,"durMult":0.75,"velDelta":-5,"hold":true},{"degreeOffset":0,"durMult":0.75,"velDelta":-1,"hold":true},{"degreeOffset":2,"durMult":0.8,"velDelta":0,"hold":true},{"degreeOffset":5,"durMult":1,"velDelta":2,"hold":true}]}]},{"id":"modern_jazz","name":"Modern Jazz","dates":"c. 1955–present","ornamentCount":4,"flavor":"Modal, Hard Bop, Post-Bop & Quartal","scalePcs":[2,4,5,7,9,11,0],"defaultRootMidi":62,"swingRatio":0.58,"padLabels":["i11","IIsus4","IVmaj7#11","bVIImaj7","v9"],"chordIntervals":[[0,3,7,10,17],[2,7,12,16],[5,9,11,16],[-2,2,5,9],[7,10,14,17,21]],"ornaments":[{"id":"quartal_sweep","eraId":"modern_jazz","name":"Quartal Sweep","subtitle":"So-What Voicing Roll","symbol":"≀₄","description":"Crisp stacked-fourth modal roll opening wide across modern post-bop harmony.","harmonicCue":"Modal i11 or sus4 vamp","steps":[{"degreeOffset":0,"semitoneOffset":-10,"durMult":0.75,"velDelta":-6,"hold":true},{"degreeOffset":0,"semitoneOffset":-5,"durMult":0.75,"velDelta":-3,"hold":true},{"degreeOffset":0,"durMult":0.8,"velDelta":0,"hold":true},{"degreeOffset":0,"semitoneOffset":5,"durMult":1,"velDelta":1,"hold":true}]},{"id":"side_slip","eraId":"modern_jazz","name":"Side-Slip","subtitle":"Outside-to-Inside Shift","symbol":"⇄","description":"Steps briefly half a step outside the mode before snapping back inside on the chord tone.","harmonicCue":"Modal tension or bVIImaj7","steps":[{"degreeOffset":0,"semitoneOffset":1,"durMult":0.95,"velDelta":-3},{"degreeOffset":0,"semitoneOffset":3,"durMult":0.85,"velDelta":-2},{"degreeOffset":0,"semitoneOffset":1,"durMult":0.85,"velDelta":-2},{"degreeOffset":0,"durMult":1,"velDelta":2,"hold":true}]},{"id":"altered_enclosure","eraId":"modern_jazz","name":"Altered Turn","subtitle":"Post-Bop Pivot","symbol":"∿♯","description":"Asymmetric #9/b9 chromatic turn orbiting an altered dominant or Lydian melody note.","harmonicCue":"Altered dominant or #11 color","steps":[{"degreeOffset":0,"semitoneOffset":3,"durMult":0.9,"velDelta":-3},{"degreeOffset":0,"semitoneOffset":-1,"durMult":0.85,"velDelta":-1},{"degreeOffset":0,"durMult":1,"velDelta":1,"hold":true}]},{"id":"ghost_flick","eraId":"modern_jazz","name":"Ghost-Note Double Flick","subtitle":"Syncopated Grace","symbol":"×♪","description":"Hushed ghosted lower fifth into a snappy upper-ninth flick landing softly.","harmonicCue":"Syncopated post-bop phrase","steps":[{"degreeOffset":-2,"durMult":0.7,"velDelta":-12},{"degreeOffset":1,"durMult":0.75,"velDelta":-4},{"degreeOffset":0,"durMult":1,"velDelta":0,"hold":true}]}]}];
+const SCALES = [{"id":"fs_major","label":"F# Major","pitchClasses":[6,8,10,11,1,3,5],"rootMidi":66},{"id":"c_major","label":"C Major","pitchClasses":[0,2,4,5,7,9,11],"rootMidi":60},{"id":"d_dorian","label":"D Dorian","pitchClasses":[2,4,5,7,9,11,0],"rootMidi":62},{"id":"d_minor","label":"D Minor","pitchClasses":[2,4,5,7,9,10,0],"rootMidi":62},{"id":"f_major","label":"F Major","pitchClasses":[5,7,9,10,0,2,4],"rootMidi":65},{"id":"g_mixo","label":"G Mixolydian","pitchClasses":[7,9,11,0,2,4,5],"rootMidi":67},{"id":"eb_major","label":"Eb Major","pitchClasses":[3,5,7,8,10,0,2],"rootMidi":63}];
+const NOTES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+let enabledIds = ["french_baroque", "classic_jazz"];
+let selectedOrnId = "tremblement";
+let scaleId = "fs_major";
+let bpm = 88;
+let chordIdx = 0;
+let params = { hold: 0.45, speed: 0.13, space: 5, pitch: 66, follow: 100, autoKey: true, mode: "auto" };
+let ctx = null, master = null, heldVoices = [], holdTimer = null, prevMel = 66, recentNotes = [{pitch:54,isBass:true},{pitch:58,isBass:true},{pitch:61,isBass:true},{pitch:66,isBass:false}];
+
+const getEra = id => ERAS.find(e => e.id === id) || ERAS[2];
+const getScale = () => SCALES.find(s => s.id === scaleId) || SCALES[0];
+const midiName = m => NOTES[((m%12)+12)%12] + (Math.floor(m/12)-1);
+function diatonic(pitch, steps, pcs) {
+  if (!steps) return pitch;
+  const dir = steps > 0 ? 1 : -1;
+  let rem = Math.abs(steps), p = pitch;
+  while (rem > 0) { p += dir; while (!pcs.includes(((p%12)+12)%12)) p += dir; rem--; }
+  return p;
+}
+function ensureAudio() {
+  if (!ctx) { ctx = new window.AudioContext(); master = ctx.createGain(); master.gain.value = 0.55; master.connect(ctx.destination); }
+  if (ctx.state === "suspended") ctx.resume();
+  return ctx;
+}
+function playTone(midi, vel, t, dur) {
+  const c = ensureAudio(), f = 440 * Math.pow(2, (midi-69)/12), amp = Math.max(0.05, vel/127) * 0.25;
+  const o1 = c.createOscillator(), o2 = c.createOscillator(), g2 = c.createGain(), flt = c.createBiquadFilter(), env = c.createGain();
+  o1.type = "triangle"; o1.frequency.setValueAtTime(f, t);
+  o2.type = "sawtooth"; o2.frequency.setValueAtTime(f*2, t); g2.gain.setValueAtTime(0.15, t);
+  flt.type = "lowpass"; flt.frequency.setValueAtTime(Math.min(5200, f*6), t);
+  env.gain.setValueAtTime(0.0001, t); env.gain.linearRampToValueAtTime(amp, t+0.008); env.gain.exponentialRampToValueAtTime(amp*0.5, t+0.18);
+  o1.connect(flt); o2.connect(g2); g2.connect(flt); flt.connect(env); env.connect(master);
+  o1.start(t); o2.start(t);
+  let stopped = false;
+  if (typeof dur === "number") {
+    env.gain.setValueAtTime(amp*0.5, Math.max(t+0.02, t+dur-0.04)); env.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+    o1.stop(t+dur+0.02); o2.stop(t+dur+0.02); stopped = true;
+  }
+  return () => { if (stopped) return; stopped = true; const n = Math.max(c.currentTime, t); env.gain.cancelScheduledValues(n); env.gain.setValueAtTime(Math.max(0.0001, env.gain.value), n); env.gain.exponentialRampToValueAtTime(0.0001, n+0.14); o1.stop(n+0.16); o2.stop(n+0.16); };
+}
+function getPool() { return enabledIds.map(getEra).flatMap(e => e.ornaments); }
+function getSwing() { const es = enabledIds.map(getEra); return es.length ? es.reduce((a,e)=>a+e.swingRatio,0)/es.length : 0.5; }
+function getPads() {
+  const sc = getScale(), r = sc.rootMidi - 12, es = enabledIds.length ? enabledIds.map(getEra) : [getEra("french_baroque")];
+  return [0,1,2,3,4].map(i => { const e = es[i%es.length]; return { label: es.length>1 ? e.padLabels[i]+" ("+e.name.split(" ")[0]+")" : e.padLabels[i], pitches: (e.chordIntervals[i]||[0,4,7]).map(iv=>r+iv) }; });
+}
+function detectScale() {
+  const fb = getScale();
+  if (!params.autoKey || recentNotes.length < 3) return { label: fb.label, pcs: fb.pitchClasses, rootPc: fb.rootMidi%12 };
+  const w = new Array(12).fill(0);
+  recentNotes.forEach((n,i) => { w[((n.pitch%12)+12)%12] += (0.55+(i/recentNotes.length)*0.45)*(n.isBass?1.55:1); });
+  let best = -999, bRoot = fb.rootMidi%12, bMin = false, bPcs = fb.pitchClasses;
+  for (let r=0; r<12; r++) {
+    const maj = [0,2,4,5,7,9,11].map(iv=>(r+iv)%12), min = [0,2,3,5,7,8,10].map(iv=>(r+iv)%12);
+    let ms = 0, ns = 0;
+    for (let pc=0; pc<12; pc++) { ms += maj.includes(pc)?w[pc]:-w[pc]*1.15; ns += (min.includes(pc)||pc===(r+11)%12)?w[pc]:-w[pc]*1.15; }
+    if (ms > best) { best = ms; bRoot = r; bMin = false; bPcs = maj; }
+    if (ns > best) { best = ns; bRoot = r; bMin = true; bPcs = min; }
+  }
+  return { label: NOTES[bRoot] + (bMin ? " Minor" : " Major"), pcs: bPcs, rootPc: bRoot };
+}
+function scheduleOrn(orn, pitch, vel, t0, holdSec, pcs) {
+  const spb = 60/bpm, gap = params.speed*spb, sw = getSwing(); let cur = t0, out = [];
+  orn.steps.forEach((st, idx) => {
+    const tp = typeof st.semitoneOffset === "number" ? pitch + st.semitoneOffset : diatonic(pitch, st.degreeOffset, pcs);
+    const dur = gap * st.durMult * (idx%2===0 ? sw*2 : (1-sw)*2);
+    if (st.hold) out.push(playTone(tp, vel+st.velDelta, cur, holdSec));
+    else out.push(playTone(tp, vel+st.velDelta, cur, dur*1.05));
+    cur += dur;
+  });
+  return out;
+}
+function buildScripter() {
+  const pool = getPool(), sc = getScale(), orn = pool.find(o=>o.id===selectedOrnId) || pool[0] || getEra("french_baroque").ornaments[0];
+  const map = pool.map(o => '    "' + o.id + '": [' + o.steps.map(s => '{ deg: '+s.degreeOffset+(typeof s.semitoneOffset==="number"?", semi: "+s.semitoneOffset:"")+(s.hold?", hold: true":"")+', mult: '+s.durMult+', vel: '+s.velDelta+' }').join(", ") + ']').join(",\n");
+  return "// Flow Ornaments — Blended Style Edition (" + enabledIds.map(id=>getEra(id).name).join(" + ") + ")\nvar NeedsTimingInfo = true;\nvar activeScale = [" + sc.pitchClasses.join(", ") + "];\nvar ORNAMENTS = {\n" + map + "\n};\n// Paste into DAW MIDI FX Scripter\nvar PluginParameters = [\n  { name: \"Swing / Inequality\", type: \"lin\", minValue: 0.50, maxValue: 0.68, defaultValue: " + getSwing().toFixed(2) + ", numberOfSteps: 18 },\n  { name: \"Hold before ornament\", type: \"lin\", minValue: 0.2, maxValue: 1.5, defaultValue: " + params.hold + ", numberOfSteps: 26, unit: \"beats\" },\n  { name: \"Ornament speed\", type: \"lin\", minValue: 0.08, maxValue: 0.25, defaultValue: " + params.speed + ", numberOfSteps: 17, unit: \"beats\" },\n  { name: \"Space between ornaments\", type: \"lin\", minValue: 1, maxValue: 12, defaultValue: " + params.space + ", numberOfSteps: 11, unit: \"beats\" },\n  { name: \"Melody from pitch\", type: \"lin\", minValue: 36, maxValue: 96, defaultValue: " + params.pitch + ", numberOfSteps: 60 },\n  { name: \"Follow neighbours\", type: \"lin\", minValue: 0, maxValue: 100, defaultValue: " + params.follow + ", numberOfSteps: 100, unit: \"%\" }\n];";
+}
+function render() {
+  const pills = document.getElementById("active-pills");
+  pills.innerHTML = "<span style='font-size:11px;color:var(--muted)'>ACTIVE BLEND ("+enabledIds.length+"):</span>" + (enabledIds.length ? enabledIds.map(id=>"<button class='active' data-toggle='"+id+"'>"+getEra(id).name+" ×</button>").join("") : "<span class='sub'>Click any block below to enable</span>") + (enabledIds.length ? "<span class='sub'>· Swing "+getSwing().toFixed(2)+"</span>" : "");
+  pills.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>{ toggleEra(b.dataset.toggle); });
+  const eg = document.getElementById("era-grid");
+  eg.innerHTML = ERAS.map(e => { const on = enabledIds.includes(e.id); return "<button class='era-card "+(on?"on":"")+"' data-era='"+e.id+"'><div><strong style='font-size:12px'>"+e.name+"</strong><div class='sub'>"+e.dates+" · "+e.ornamentCount+" orn</div></div><div class='row' style='justify-content:space-between'><span class='badge'>"+(on?"Enabled":"Disabled")+"</span><span class='sub'>"+(on?"Click to disable":"Click to enable")+"</span></div></button>"; }).join("");
+  eg.querySelectorAll("[data-era]").forEach(b=>b.onclick=()=>{ toggleEra(b.dataset.era); });
+  const pool = getPool();
+  document.getElementById("orn-count").textContent = "Blended Ornaments (" + pool.length + ")";
+  const og = document.getElementById("orn-grid");
+  og.innerHTML = pool.length ? pool.map(o => "<div class='orn-card "+(o.id===selectedOrnId?"sel":"")+"' data-orn='"+o.id+"'><div class='row' style='justify-content:space-between'><div><strong>"+o.name+"</strong> <span class='badge'>"+o.symbol+"</span><div class='sub'>"+getEra(o.eraId).name+"</div></div><button data-prev='"+o.id+"'>▶ Preview</button></div><div class='sub' style='color:#d6d3d1'>"+o.description+"</div></div>").join("") : "<div class='sub'>Enable a style block above.</div>";
+  og.querySelectorAll("[data-orn]").forEach(c=>c.onclick=()=>{ selectedOrnId = c.dataset.orn; render(); });
+  og.querySelectorAll("[data-prev]").forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); const o = pool.find(x=>x.id===b.dataset.prev); selectedOrnId=o.id; const c=ensureAudio(), pads=getPads(), pad=pads[chordIdx]||pads[0], sc=getScale(); pad.pitches.forEach((p,i)=>playTone(p,66,c.currentTime+i*0.02,1.6)); scheduleOrn(o, diatonic(sc.rootMidi,4,sc.pcs||sc.pitchClasses), 90, c.currentTime+0.3, 1.3, sc.pitchClasses); render(); });
+  const pads = getPads(), cp = document.getElementById("chord-pads");
+  cp.innerHTML = pads.map((p,i)=>"<button class='"+(i===chordIdx?"primary":"")+"' data-pad='"+i+"'>"+p.label+"</button>").join("");
+  cp.querySelectorAll("[data-pad]").forEach(b=>b.onclick=()=>{ chordIdx=Number(b.dataset.pad); const c=ensureAudio(); pads[chordIdx].pitches.forEach((p,i)=>{ playTone(p,64,c.currentTime+i*0.02,0.85); recentNotes.push({pitch:p,isBass:true}); }); render(); });
+  const sc = getScale(), bass = sc.rootMidi-12, keys = [bass, diatonic(bass,4,sc.pitchClasses), ...Array.from({length:8},(_,d)=>diatonic(sc.rootMidi,d,sc.pitchClasses))];
+  const tk = document.getElementById("test-keys");
+  tk.innerHTML = keys.map(m=>"<button class='key-btn' data-midi='"+m+"'><span class='sub'>"+(m<params.pitch?"Bass":"Orn")+"</span><strong>"+midiName(m)+"</strong></button>").join("");
+  tk.querySelectorAll("[data-midi]").forEach(b=>{
+    const m = Number(b.dataset.midi);
+    b.onpointerdown = () => {
+      heldVoices.forEach(s=>s()); heldVoices=[]; if (holdTimer) clearTimeout(holdTimer);
+      const c = ensureAudio(); recentNotes.push({pitch:m,isBass:m<params.pitch}); recentNotes = recentNotes.slice(-24);
+      if (m < params.pitch) { heldVoices = [playTone(m,88,c.currentTime)]; return; }
+      const k = detectScale(); document.getElementById("detect-badges").textContent = "Key: " + k.label;
+      holdTimer = setTimeout(()=>{ const pool2=getPool(), orn=pool2.find(x=>x.id===selectedOrnId)||pool2[0]; if(orn) heldVoices=scheduleOrn(orn,m,88,ensureAudio().currentTime,undefined,k.pcs); prevMel=m; }, params.hold*(60/bpm)*1000);
+    };
+    b.onpointerup = () => { if (holdTimer) { clearTimeout(holdTimer); holdTimer=null; if(!heldVoices.length) playTone(m,88,ensureAudio().currentTime,0.22); } heldVoices.forEach(s=>s()); heldVoices=[]; };
+  });
+  document.getElementById("detect-badges").textContent = "Key: " + detectScale().label;
+  document.getElementById("code-out").textContent = buildScripter();
+}
+function toggleEra(id) {
+  enabledIds = enabledIds.includes(id) ? enabledIds.filter(x=>x!==id) : [...enabledIds, id];
+  if (enabledIds.length && !getPool().some(o=>o.id===selectedOrnId)) selectedOrnId = getEra(enabledIds[0]).ornaments[0].id;
+  render();
+}
+document.getElementById("sel-scale").innerHTML = SCALES.map(s=>"<option value='"+s.id+"'>"+s.label+"</option>").join("");
+document.getElementById("sel-scale").onchange = e => { scaleId = e.target.value; render(); };
+document.getElementById("rng-bpm").oninput = e => { bpm = Number(e.target.value); document.getElementById("lbl-bpm").textContent = bpm; };
+document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{ enabledIds = b.dataset.preset.split(","); selectedOrnId = getEra(enabledIds[0]).ornaments[0].id; render(); });
+document.getElementById("btn-blend").onclick = () => { const c = ensureAudio(), pads = getPads(), sc = getScale(), pool = getPool(); [1,3,0].forEach((pi,idx)=>{ const t = c.currentTime + idx*2*(60/bpm); pads[pi].pitches.forEach((p,i)=>playTone(p,66,t+i*0.02,1.6*(60/bpm))); const orn = pool[idx%pool.length]; if(orn) scheduleOrn(orn, diatonic(sc.rootMidi,idx+4,sc.pitchClasses), 90, t+0.12, 1.5*(60/bpm), sc.pitchClasses); }); };
+["hold","speed","space","pitch","follow"].forEach(k => { document.getElementById("r-"+k).oninput = e => { params[k] = Number(e.target.value); document.getElementById("v-"+k).textContent = params[k] + (k==="follow"?"%":k==="pitch"?"":" beats"); render(); }; });
+document.getElementById("chk-autokey").onchange = e => { params.autoKey = e.target.checked; render(); };
+document.getElementById("sel-mode").onchange = e => { params.mode = e.target.value; render(); };
+document.getElementById("btn-copy").onclick = () => { navigator.clipboard.writeText(buildScripter()); document.getElementById("btn-copy").textContent = "Copied!"; setTimeout(()=>document.getElementById("btn-copy").textContent="Copy Script",1500); };
+document.getElementById("btn-dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([buildScripter()],{type:"text/javascript"})); a.download = "flow-ornaments.js"; a.click(); };
+render();
+</script>
+</body>
+</html>
